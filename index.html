@@ -14,7 +14,7 @@ td.w{white-space:normal}.pos{color:var(--g)}.neg{color:var(--r)}.bar{height:10px
 h2{font-size:16px;margin:4px 0 8px}footer{text-align:center;color:var(--m);font-size:12px;padding:14px}</style></head><body>
 <header><h1 id="jd"></h1><p id="up"></p></header><main><nav id="nav"></nav><div id="v"></div></main><footer>Data per <span id="ft"></span> &middot; hanya untuk dilihat</footer>
 <script>
-const D={"nama":"MASJID ALBARKAH","ketua":"ACHMAD FAUZI","bend":"IRFAN","tgl":"19/12/2026","k":[],"i":[],"u":[],"tg":21000000,"tp":3000000},B=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const D={"nama":"MASJID ALBARKAH","ketua":"ACHMAD FAUZI","bend":"IRFAN","tgl":"19/12/2026","k":[],"i":[{"m":1,"y":2027,"n":"PAK IRFAN","j":100000,"c":"TRANSFER"}],"u":[],"tg":21000000,"tp":3000000},B=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 const R=n=>(n<0?'-':'')+'Rp '+Math.round(Math.abs(n)).toLocaleString('id-ID'),$=s=>document.querySelector(s),sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 $('#jd').textContent=D.nama;$('#up').textContent='Ketua '+D.ketua+' \u00b7 Bendahara '+D.bend;$('#ft').textContent=D.tgl;
 const st={tab:'k',kv:'lap',iv:'lap',ky:null,km:null,iy:null,im:null};
