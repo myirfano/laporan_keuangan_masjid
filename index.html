@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laporan Mushola Akasia</title>
+<style>:root{--bg:#f2f6f5;--c:#fff;--t:#1c2b2a;--m:#5d6f6d;--g:#0f766e;--l:#d9e4e2;--r:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1716;--c:#17211f;--t:#e6f0ee;--m:#97aaa7;--g:#2dd4bf;--l:#2a3a38;--r:#f87171}}
+*{box-sizing:border-box}body{margin:0;font:15px system-ui,sans-serif;background:var(--bg);color:var(--t)}
+header{background:var(--g);color:#fff;padding:16px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;opacity:.85;font-size:13px}
+main{max-width:900px;margin:auto;padding:12px}nav{display:flex;gap:6px;margin-bottom:10px}
+nav button,select{font:inherit;padding:9px 12px;border-radius:8px;border:1px solid var(--l);background:var(--c);color:var(--t)}
+nav button{flex:1}nav button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.sub{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.sub button{padding:6px 12px;border-radius:99px;border:1px solid var(--l);background:var(--c);color:var(--t);font:inherit}.sub button.on{border-color:var(--g);color:var(--g);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}.card{background:var(--c);border-radius:10px;padding:12px;border:1px solid var(--l)}
+.card small{color:var(--m);display:block}.card b{font-size:17px}.box{background:var(--c);border:1px solid var(--l);border-radius:10px;padding:10px;margin-bottom:10px;overflow-x:auto}
+table{width:100%;border-collapse:collapse}th,td{padding:7px 6px;border-bottom:1px solid var(--l);text-align:left;white-space:nowrap}th{color:var(--m);font-weight:600;font-size:13px}td.n,th.n{text-align:right}
+td.w{white-space:normal}.pos{color:var(--g)}.neg{color:var(--r)}.bar{height:10px;background:var(--l);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
+h2{font-size:16px;margin:4px 0 8px}footer{text-align:center;color:var(--m);font-size:12px;padding:14px}</style></head><body>
+<header><h1 id="jd"></h1><p id="up"></p></header><main><nav id="nav"></nav><div id="v"></div></main><footer>Data per <span id="ft"></span> &middot; hanya untuk dilihat</footer>
+<script>
+const D={"nama":"MASJID ALBARKAH","ketua":"ACHMAD FAUZI","bend":"IRFAN","tgl":"19/12/2026","k":[],"i":[],"u":[],"tg":21000000,"tp":3000000},B=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const R=n=>(n<0?'-':'')+'Rp '+Math.round(Math.abs(n)).toLocaleString('id-ID'),$=s=>document.querySelector(s),sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+$('#jd').textContent=D.nama;$('#up').textContent='Ketua '+D.ketua+' \u00b7 Bendahara '+D.bend;$('#ft').textContent=D.tgl;
+const st={tab:'k',kv:'lap',iv:'lap',ky:null,km:null,iy:null,im:null};
+const opt=(a,v,f)=>a.map(x=>`<option value="${x[0]}"${x[0]==v?' selected':''}>${x[1]}</option>`).join('');
+function sel(id,list,v,key){return `<select onchange="st.${key}=this.value;go()">${opt(list,v)}</select>`}
+function sub(key,items){return '<div class="sub">'+items.map(i=>`<button class="${st[key]==i[0]?'on':''}" onclick="st.${key}='${i[0]}';go()">${i[1]}</button>`).join('')+'</div>'}
+/* ---- keuangan ---- */
+const ms={};D.k.forEach(t=>{const x=ms[t.y*12+t.m]??={s:null,i:0,o:0,l:[]};t.s?x.s=t.i:(x.i+=t.i,x.o+=t.o);x.l.push(t)});
+let pv=0;Object.keys(ms).map(Number).sort((a,b)=>a-b).forEach(k=>{const x=ms[k];x.aw=x.s??pv;x.ak=x.aw+x.i-x.o;pv=x.ak});
+const KY=[...new Set(D.k.map(t=>t.y).concat(new Date().getFullYear()))].sort(),KL=Object.keys(ms).map(Number).sort((a,b)=>a-b).pop()||new Date().getFullYear()*12+new Date().getMonth()+1;
+st.ky=KY[KY.length-1];st.km=(KL%12||12);if(Math.floor((KL-1)/12)!=st.ky)st.ky=Math.floor((KL-1)/12);
+function chart(y){let h='',mx=1;for(let m=1;m<=12;m++){const x=ms[y*12+m];if(x)mx=Math.max(mx,x.i,x.o)}
+for(let m=1;m<=12;m++){const x=ms[y*12+m]||{i:0,o:0},X=m*50-35;h+=`<rect x="${X}" y="${140-x.i/mx*130}" width="15" height="${x.i/mx*130}" fill="var(--g)"/><rect x="${X+16}" y="${140-x.o/mx*130}" width="15" height="${x.o/mx*130}" fill="var(--r)"/><text x="${X+15}" y="156" font-size="10" text-anchor="middle" fill="var(--m)">${B[m-1].slice(0,3)}</text>`}
+return `<svg viewBox="0 0 610 162" width="100%"><line x1="0" x2="610" y1="140" y2="140" stroke="var(--l)"/>${h}</svg><small class="pos">&#9632; Pemasukan</small> <small class="neg">&#9632; Pengeluaran</small>`}
+function keu(){const y=+st.ky,m=+st.km,x=ms[y*12+m];let h=`<div class="sub">${sel('',KY.map(a=>[a,a]),y,'ky')} ${sel('',B.map((b,i)=>[i+1,b]),m,'km')}</div>`+sub('kv',[['lap','Laporan Bulanan'],['rek','Rekap Tahunan']]);
+if(st.kv=='lap'){if(!x)return h+'<div class="box">Belum ada data untuk bulan ini.</div>';
+h+=`<div class="cards"><div class="card"><small>Saldo awal</small><b>${R(x.aw)}</b></div><div class="card"><small>Pemasukan</small><b class="pos">${R(x.i)}</b></div><div class="card"><small>Pengeluaran</small><b class="neg">${R(x.o)}</b></div><div class="card"><small>Saldo akhir</small><b>${R(x.ak)}</b></div></div><div class="box"><table><tr><th>Tgl</th><th>Uraian</th><th class="n">Masuk</th><th class="n">Keluar</th></tr><tr><td></td><td class="w"><b>Saldo bulan lalu</b></td><td class="n">${R(x.aw)}</td><td></td></tr>`;
+x.l.filter(t=>!t.s).forEach(t=>h+=`<tr><td>${t.d.slice(8)}/${t.d.slice(5,7)}</td><td class="w">${t.u}</td><td class="n">${t.i?R(t.i):''}</td><td class="n">${t.o?R(t.o):''}</td></tr>`);return h+'</table></div>'}
+h+=`<div class="box">${chart(y)}</div><div class="box"><table><tr><th>Bulan</th><th class="n">Saldo awal</th><th class="n">Masuk</th><th class="n">Keluar</th><th class="n">Saldo akhir</th></tr>`;let ti=0,to=0;
+for(let k=1;k<=12;k++){const z=ms[y*12+k];if(!z)continue;ti+=z.i;to+=z.o;h+=`<tr><td>${B[k-1]}</td><td class="n">${R(z.aw)}</td><td class="n">${R(z.i)}</td><td class="n">${R(z.o)}</td><td class="n"><b>${R(z.ak)}</b></td></tr>`}
+return h+`<tr><th>TOTAL</th><th></th><th class="n">${R(ti)}</th><th class="n">${R(to)}</th><th></th></tr></table></div>`}
+/* ---- infaq ---- */
+const IP=[...new Set(D.i.map(r=>r.y*12+r.m))].sort((a,b)=>a-b);st.ip=IP[IP.length-1];
+const tf=r=>/TRANSFER/i.test(r.c),per=k=>`${B[(k-1)%12]} ${Math.floor((k-1)/12)}`;
+function infaq(){const l=D.i.filter(r=>r.y*12+r.m==st.ip);const T=a=>sum(a,r=>r.j);
+let h=sub('iv',[['lap','Laporan Bulanan'],['rek','Rekap Bulanan']]);
+if(st.iv=='lap'){h+=`<div class="sub"><select onchange="st.ip=+this.value;go()">${opt(IP.slice().reverse().map(k=>[k,per(k)]),st.ip)}</select></div><div class="cards"><div class="card"><small>Total infaq</small><b>${R(T(l))}</b></div><div class="card"><small>Donatur</small><b>${l.length}</b></div><div class="card"><small>Transfer</small><b>${R(T(l.filter(tf)))}</b></div><div class="card"><small>Tunai</small><b>${R(T(l.filter(r=>!tf(r))))}</b></div></div><div class="box"><table><tr><th>No</th><th>Nama</th><th class="n">Jumlah</th><th>Cara</th></tr>`;
+l.sort((a,b)=>b.j-a.j).forEach((r,i)=>h+=`<tr><td>${i+1}</td><td class="w">${r.n}</td><td class="n">${R(r.j)}</td><td>${tf(r)?'Transfer':'Tunai'}</td></tr>`);return h+'</table></div>'}
+h+='<div class="box"><table><tr><th>Periode</th><th class="n">Setoran</th><th class="n">Transfer</th><th class="n">Tunai</th><th class="n">Total</th></tr>';
+IP.slice().reverse().forEach(k=>{const a=D.i.filter(r=>r.y*12+r.m==k);h+=`<tr><td>${per(k)}</td><td class="n">${a.length}</td><td class="n">${R(T(a.filter(tf)))}</td><td class="n">${R(T(a.filter(r=>!tf(r))))}</td><td class="n"><b>${R(T(a))}</b></td></tr>`});return h+'</table></div>'}
+/* ---- kurban ---- */
+function kurban(){const t=sum(D.u,r=>r.j),p={};D.u.forEach(r=>(p[r.n]??={n:r.n,c:0,t:0}, p[r.n].c++, p[r.n].t+=r.j));
+let h=`<div class="cards"><div class="card"><small>Terkumpul</small><b>${R(t)}</b></div><div class="card"><small>Target sapi</small><b>${R(D.tg)}</b></div><div class="card"><small>Kekurangan</small><b>${R(D.tg-t)}</b></div><div class="card"><small>Progres</small><b>${(t/(D.tg||1)*100).toFixed(1)}%</b></div></div><div class="box"><div class="bar"><i style="width:${Math.min(100,t/(D.tg||1)*100)}%"></i></div></div><div class="box"><h2>Rekap per penabung</h2><table><tr><th>Nama</th><th class="n">Setoran</th><th class="n">Total</th><th class="n">Kurang</th><th>Progres</th></tr>`;
+Object.values(p).sort((a,b)=>b.t-a.t).forEach(r=>h+=`<tr><td class="w">${r.n}</td><td class="n">${r.c}</td><td class="n">${R(r.t)}</td><td class="n">${R(D.tp-r.t)}</td><td style="min-width:90px"><div class="bar"><i style="width:${Math.min(100,r.t/(D.tp||1)*100)}%"></i></div></td></tr>`);return h+'</table></div>'}
+function go(){$('#nav').innerHTML=[['k','Keuangan'],['i','Infaq'],['u','Kurban']].map(a=>`<button class="${st.tab==a[0]?'on':''}" onclick="st.tab='${a[0]}';go()">${a[1]}</button>`).join('');
+$('#v').innerHTML=st.tab=='k'?keu():st.tab=='i'?infaq():kurban()}go();
+</script></body></html>
